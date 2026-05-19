@@ -1,0 +1,103 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace Lab10_Dynamic_Controls
+{
+    public partial class Form1 : Form
+    {
+        private TextBox txtType;
+        private TextBox txtX;
+        private TextBox txtY;
+        private Button btnCreate;
+
+        public Form1()
+        {
+            InitializeComponent();
+            CreateUI();
+        }
+
+        private void CreateUI()
+        {
+            // Тип елемента
+            txtType = new TextBox();
+            txtType.Location = new Point(20, 20);
+            txtType.Width = 120;
+
+            // X координата
+            txtX = new TextBox();
+            txtX.Location = new Point(20, 60);
+            txtX.Width = 120;
+
+            // Y координата
+            txtY = new TextBox();
+            txtY.Location = new Point(20, 100);
+            txtY.Width = 120;
+
+            // Кнопка створення
+            btnCreate = new Button();
+            btnCreate.Text = "Створити";
+            btnCreate.Location = new Point(20, 140);
+            btnCreate.Click += btnCreate_Click;
+
+            // Додаємо на форму
+            Controls.Add(txtType);
+            Controls.Add(txtX);
+            Controls.Add(txtY);
+            Controls.Add(btnCreate);
+        }
+
+        private void btnCreate_Click(object? sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtType.Text))
+            {
+                MessageBox.Show("Введіть к / п / м");
+                return;
+            }
+
+            char type = txtType.Text.Trim().ToLower()[0];
+
+            if (!int.TryParse(txtX.Text, out int x) ||
+                !int.TryParse(txtY.Text, out int y))
+            {
+                MessageBox.Show("Координати мають бути числами!");
+                return;
+            }
+
+            Control control;
+
+            switch (type)
+            {
+                case 'к':
+                case 'k':
+                    Button btn = new Button();
+                    btn.Text = $"Кнопка ({x},{y})";
+                    btn.Size = new Size(120, 30);
+                    control = btn;
+                    break;
+
+                case 'п':
+                case 'p':
+                    TextBox tb = new TextBox();
+                    tb.Size = new Size(120, 25);
+                    control = tb;
+                    break;
+
+                case 'м':
+                case 'm':
+                    Label lbl = new Label();
+                    lbl.Text = "Мітка";
+                    lbl.AutoSize = true;
+                    control = lbl;
+                    break;
+
+                default:
+                    MessageBox.Show("Невідомий тип!");
+                    return;
+            }
+
+            control.Location = new Point(x, y);
+            Controls.Add(control);
+        }
+    }
+}
